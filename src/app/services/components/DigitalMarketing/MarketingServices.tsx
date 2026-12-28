@@ -46,7 +46,7 @@ export default function MarketingServices() {
 
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-8 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-8 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -56,7 +56,7 @@ export default function MarketingServices() {
       </motion.h2>
 
       <motion.p
-        className="text-lg md:text-xl text-center text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-12"
+        className="text-lg md:text-xl text-center text-muted max-w-3xl mx-auto mb-12"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.2 }}
@@ -70,20 +70,20 @@ export default function MarketingServices() {
         {services.map((service, index) => (
           <motion.div
             key={index}
-            className="relative bg-gray-800/50 border border-gray-700 p-6 rounded-xl shadow-lg flex flex-col items-center text-center transition-all duration-300 hover:scale-105 hover:shadow-blue-500/40"
+            className="relative bg-soft p-6 rounded-xl flex flex-col items-center text-center transition-all duration-300 hover:scale-105"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.2 }}
           >
             {/* ✅ Service Icon */}
-            <div className="size-20 bg-background-gradient rounded-full flex items-center justify-center p-5 shadow-lg mb-4">
+            <div className="size-20 bg-nevara rounded-full flex items-center justify-center p-5 mb-4">
               <Image src={service.icon} alt={service.title} width={50} height={50} />
             </div>
 
             {/* ✅ Service Content */}
-            <h3 className="text-2xl font-bold text-lightText dark:text-darkText">{service.title}</h3>
-            <p className="mt-2 text-lightText dark:text-gray-400">{service.description}</p>
+            <h3 className="text-2xl font-bold text-ink">{service.title}</h3>
+            <p className="mt-2 text-muted">{service.description}</p>
           </motion.div>
         ))}
       </div>

@@ -19,7 +19,7 @@ export default function WhyChooseUs() {
       <div className="absolute ecclipse -bottom-32 left-0 sm:-right-[150px] size-[300px]" />
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-12 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-12 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -28,11 +28,11 @@ export default function WhyChooseUs() {
       </motion.h2>
 
       {/* ✅ Bullet Point List */}
-      <ul className="max-w-2xl mx-auto space-y-6 text-lg text-gray-700 dark:text-gray-300">
+      <ul className="max-w-2xl mx-auto space-y-6 text-lg text-muted">
         {points.map((point, index) => (
           <motion.li
             key={index}
-            className="flex items-center gap-4 bg-gray-800/50 border border-gray-700 p-4 rounded-lg shadow-md transition-all duration-300 hover:scale-105 hover:shadow-blue-500/40"
+            className="flex items-center gap-4 bg-soft p-4 rounded-lg transition-all duration-300 hover:scale-105"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
             </div>
 
             {/* ✅ Text Content */}
-            <span className="text-lightText dark:text-darkText font-medium">{point.title}</span>
+            <span className="text-ink font-medium">{point.title}</span>
           </motion.li>
         ))}
       </ul>

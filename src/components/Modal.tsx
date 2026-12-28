@@ -73,7 +73,7 @@ export default function Modal({ isOpen, onClose }: { isOpen: boolean; onClose: (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 flex items-center justify-center z-50 bg-black/60 backdrop-blur-lg"
+          className="fixed inset-0 flex items-center justify-center z-50 bg-black/60"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -85,7 +85,7 @@ export default function Modal({ isOpen, onClose }: { isOpen: boolean; onClose: (
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="relative bg-gray-900/85 dark:bg-gray-900/90 backdrop-blur-lg p-6 md:p-8 rounded-xl shadow-2xl w-[90%] max-w-lg text-center text-white"
+            className="relative bg-gray-900/85 dark:bg-gray-900/90 p-6 md:p-8 rounded-xl w-[90%] max-w-lg text-center text-white"
           >
             {/* Close Button */}
             <button onClick={onClose} className="absolute top-4 right-4 text-white hover:text-gray-400 text-xl">
@@ -96,7 +96,7 @@ export default function Modal({ isOpen, onClose }: { isOpen: boolean; onClose: (
             <h2 className="text-2xl font-bold">
               Let&apos;s <span className="text-gradient">Connect!</span>
             </h2>
-            <p className="mt-2 text-gray-300">Give us your email, and we will get in touch with you right away.</p>
+            <p className="mt-2 text-muted">Give us your email, and we will get in touch with you right away.</p>
 
             {/* Email Input */}
             <input
@@ -111,7 +111,7 @@ export default function Modal({ isOpen, onClose }: { isOpen: boolean; onClose: (
             {/* Submit Button */}
             <button
               type="submit"
-              className="mt-4 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg shadow-lg hover:opacity-90 transition-all duration-300"
+              className="mt-4 px-6 py-3 bg-nevara text-white rounded-lg hover:opacity-90 transition-all duration-300"
               disabled={loading}
             >
               {loading ? "Sending..." : "Send"}

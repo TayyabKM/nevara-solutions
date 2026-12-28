@@ -1,36 +1,30 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { FaWhatsapp } from "react-icons/fa";
 import Header from "./Header";
 import Footer from "./Footer";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  // Check if route starts with /admin
-  const isAdminRoute = pathname.startsWith("/admin");
+  // The Sanity editor uses the full screen, without the site header and footer
+  if (pathname.startsWith("/admin")) return <main>{children}</main>;
 
   return (
     <>
-      {/* Show header only if NOT admin */}
-      {!isAdminRoute && <Header />}
-
+      <Header />
       <main>{children}</main>
-
-      {/* Show WhatsApp button only if NOT admin */}
-      {!isAdminRoute && (
-        <a
-          href="https://wa.me/923498476179?text=Hello%20Nevara%20Solutions!"
-          className="whatsapp-float"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="/whatsapp-icon.png" alt="WhatsApp" />
-        </a>
-      )}
-
-      {/* Show footer only if NOT admin */}
-      {!isAdminRoute && <Footer />}
+      <a
+        href="https://wa.me/923498476179?text=Hello%20Nevara%20Solutions!"
+        className="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+      >
+        <FaWhatsapp />
+      </a>
+      <Footer />
     </>
   );
 }

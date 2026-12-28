@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const features = [
   { title: "Scalability & Reliability", description: "Designing cloud-native SaaS architectures that scale securely and handle high user demand with reliability." },
-  { title: "Full-Stack Development", description: "Building complete SaaS applications with frontend (React, Next.js) and backend (Node.js, Firebase) technologies — from MVP to full launch." },
+  { title: "Full-Stack Development", description: "Building complete SaaS applications with frontend (React, Next.js) and backend (Node.js, Firebase) technologies, from MVP to full launch." },
   { title: "API Development & Integration", description: "Creating and integrating RESTful APIs for seamless data exchange between internal tools and external platforms." },
   { title: "Cloud Infrastructure Setup", description: "Deploying and managing cloud platforms like Firebase, AWS, or Vercel for performance, flexibility, and cost-efficiency." },
   { title: "Security & Compliance", description: "Implementing data protection, user authentication, and industry-specific compliance (GDPR, HIPAA) to ensure your SaaS meets all standards." },
@@ -20,7 +20,7 @@ export default function SaaSFeaturesScroll() {
 
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-8 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-8 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -29,7 +29,7 @@ export default function SaaSFeaturesScroll() {
       </motion.h2>
 
       <motion.p
-        className="text-lg md:text-xl text-center text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-16"
+        className="text-lg md:text-xl text-center text-muted max-w-3xl mx-auto mb-16"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.2 }}
@@ -43,14 +43,14 @@ export default function SaaSFeaturesScroll() {
         {features.map((feature, index) => (
           <motion.div
             key={index}
-            className="bg-gray-800/50 border border-gray-700 p-6 md:p-8 rounded-xl shadow-lg text-center"
+            className="bg-soft p-6 md:p-8 rounded-xl text-center"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, delay: index * 0.2 }}
           >
-            <h3 className="text-2xl font-bold text-white">{feature.title}</h3>
-            <p className="mt-2 text-gray-300">{feature.description}</p>
+            <h3 className="text-2xl font-bold text-ink">{feature.title}</h3>
+            <p className="mt-2 text-muted">{feature.description}</p>
           </motion.div>
         ))}
       </div>

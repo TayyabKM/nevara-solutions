@@ -5,21 +5,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        lightBg: "#FFFFFF", // Background color for light mode
-        darkBg: "#000000", // Background color for dark mode
-        lightText: "#000000", // Font color for light mode
-        darkText: "#FFFFFF", // Font color for dark mode
-        gradBlue: "#2794D4",
-        gradPurple: "#7532E6",
-        textGradBlue: "#3997F3",
-        textGradPurple: "#6C2BF1",
+        // These follow the light or dark theme (values in src/styles/globals.css)
+        paper: "var(--paper)",
+        ink: "var(--ink)",
+        soft: "var(--soft)",
+        line: "var(--line)",
+        muted: "var(--muted)",
+        brand: "var(--brand)",
+        // Fixed brand colour for buttons and full colour sections
+        nevara: "#5A1FE0",
+        lightBg: "var(--paper)",
+        darkBg: "var(--paper)",
+        lightText: "var(--ink)",
+        darkText: "var(--ink)",
       },
       fontFamily: {
-        sans: ["var(--font-outfit)", "sans-serif"], // Use the custom CSS variable
-      },
-      backgroundImage: {
-        "background-gradient": "linear-gradient(to bottom, #7532E6, #2794D4)",
-        "gradient-radial": "radial-gradient(circle, rgba(118,162,255,0.5) 0%, rgba(255,255,255,0.7) 70%)",
+        sans: ["var(--font-body)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
       },
       animation: {
         marquee: "marquee var(--duration) linear infinite",

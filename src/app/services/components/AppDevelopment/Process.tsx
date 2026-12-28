@@ -31,7 +31,7 @@ export default function Process() {
 
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-16 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-16 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -43,7 +43,7 @@ export default function Process() {
       {/* ✅ Timeline Container */}
       <div className="relative max-w-4xl mx-auto">
         {/* ✅ Vertical Line - Moves Left for Mobile */}
-        <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 md:-translate-x-1 w-1 bg-gradient-to-b from-blue-500 to-purple-500 h-full md:left-1/2 md:translate-x-0 md:w-1"></div>
+        <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 md:-translate-x-1 w-1 bg-nevara h-full md:left-1/2 md:translate-x-0 md:w-1"></div>
 
         {/* ✅ Process Steps */}
         <div className="flex flex-col space-y-12">
@@ -59,12 +59,12 @@ export default function Process() {
               transition={{ duration: 0.5, delay: index * 0.2 }}
             >
               {/* ✅ Connector Line Dot (Moves Left for Mobile) */}
-              <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 size-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full shadow-md"></div>
+              <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 size-6 bg-nevara rounded-full"></div>
 
               {/* ✅ Step Content */}
-              <div className="max-w-[90%] md:w-[45%] bg-gray-800/50 border border-gray-700 p-6 rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-blue-500/40 ml-12 md:ml-0">
-                <h3 className="text-lg md:text-xl font-bold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm md:text-base text-gray-300">{step.description}</p>
+              <div className="max-w-[90%] md:w-[45%] bg-soft p-6 rounded-xl transition-all duration-300 hover:scale-105 ml-12 md:ml-0">
+                <h3 className="text-lg md:text-xl font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm md:text-base text-muted">{step.description}</p>
               </div>
             </motion.div>
           ))}

@@ -1,104 +1,62 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-// Chat-Style Growth Messages
-const chatMessages = [
-  {
-    sender: "Nevara",
-    text: "Looking to scale your business? Let’s talk about how Nevara can fuel your growth. 🚀",
-  },
-  {
-    sender: "User",
-    text: "That sounds great! What makes Nevara different?",
-  },
-  {
-    sender: "Nevara",
-    text: "	We engineer business growth with AI-powered solutions, scalable development, and automation—built for startups and enterprise clients in the US, UK, and GCC - and beyond",
-  },
-  {
-    sender: "User",
-    text: "Interesting! How do you stay ahead in such a fast-moving industry?",
-  },
-  {
-    sender: "Nevara",
-    text: "Innovation is at our core.Our team uses cutting-edge frameworks and tools like Next.js, React, and Firebase to stay ahead—powering tech-forward brands worldwide.",
-  },
-  {
-    sender: "User",
-    text: "That’s exactly what I need! How do you ensure businesses perform at their best?",
-  },
-  {
-    sender: "Nevara",
-    text: "	We leverage business analytics and conversion tracking to turn data into revenue, optimizing every digital experience.",
-  },
-  {
-    sender: "User",
-    text: "I’m impressed. But long-term growth is my main goal.",
-  },
-  {
-    sender: "Nevara",
-    text: "That’s why we don’t just provide solutions— We're your dedicated growth partner. 	From flexible installment plans to post-launch support, Nevara becomes your long-term strategic growth partner across global markets.",
-  },
+const QUESTIONS = [
+  { ask: "What makes Nevara different?", answer: "We do the whole job. One team builds your product, adds AI and automation where it saves you time, and then helps you find customers." },
+  { ask: "How do you stay up to date?", answer: "We build with modern tools such as Next.js, React and Firebase, the same kind of tools used by leading online products." },
+  { ask: "How do I know it is working?", answer: "We set up tracking so you can see where your visitors come from and what they do, then we improve what matters." },
+  { ask: "Can I pay in parts?", answer: "Yes. We offer interest free installment plans on selected projects. Tell us your budget and we will suggest a plan." },
+  { ask: "What happens after launch?", answer: "We stay with you. Support, maintenance and updates keep your website, app or platform running smoothly." },
 ];
 
 export default function NevaraGrowthChat() {
+  const [asked, setAsked] = useState<number[]>([0]);
+  const [typing, setTyping] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const timer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    // Keep the newest message in view, inside the chat box only
+    list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
+  }, [asked, typing]);
+
+  const ask = (index: number) => {
+    window.clearTimeout(timer.current);
+    setAsked([...asked, index]);
+    setTyping(true);
+    timer.current = window.setTimeout(() => setTyping(false), 700);
+  };
+  const left = QUESTIONS.map((_, i) => i).filter((i) => !asked.includes(i));
+
   return (
-    <div className="relative w-full py-20 px-6 md:px-12 lg:px-24">
-      {/* Background Glows for Styling */}
-      <div className="absolute ecclipse -bottom-40 -left-[150px] size-[300px]" />
-
-      {/* ✅ Section Heading */}
-      <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-12 text-black dark:text-white"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-      >
-        Your Growth Engine: <br className="hidden md:block" />
-        <span className="text-gradient">Powered by Nevara</span>
-      </motion.h2>
-      <div className="sr-only">
-        <h4>Business Growth with Nevara Solutions</h4>
-        <p>Nevara helps startups and enterprises in the US, UK, Europe, and GCC scale using custom development, SaaS platforms, and digital marketing.</p>
-        <p>We focus on delivering scalable, ROI-driven results through modern tools like React, Next.js, and Flutter, supported by interest-free installment plans and 24/7 technical support.</p>
+    <section className="field-night py-20 md:py-28">
+      <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <h2 className="display text-[clamp(36px,5.2vw,74px)]">Ask us anything</h2>
+          <p className="mt-4 text-lg text-white/90">Tap a question to see our answer.</p>
+          <div className="mt-7 flex flex-col items-start gap-2">
+            {left.map((i) => (
+              <button key={i} type="button" onClick={() => ask(i)} className="min-h-12 rounded-xl border-2 border-white/50 px-4 py-2 text-left text-lg font-semibold transition-colors hover:border-[#ffc727] hover:bg-[#ffc727] hover:text-[#16102b]">
+                {QUESTIONS[i].ask}
+              </button>
+            ))}
+            {left.length === 0 && <a href="https://wa.me/923498476179" target="_blank" rel="noopener noreferrer" className="btn btn-invert">Ask your own on WhatsApp</a>}
+          </div>
+        </div>
+        <div ref={list} role="log" aria-label="Questions and answers" className="flex h-[460px] flex-col gap-3 overflow-y-auto rounded-3xl bg-white p-5 text-lg text-[#16102b] md:p-7">
+          {asked.map((i, position) => {
+            const waiting = typing && position === asked.length - 1;
+            return (
+              <div key={i} className="flex flex-col gap-3">
+                <p className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-[#ffc727] px-4 py-3">{QUESTIONS[i].ask}</p>
+                <p className="max-w-[85%] self-start rounded-2xl rounded-bl-sm bg-nevara px-4 py-3 text-white">{waiting ? "Typing..." : QUESTIONS[i].answer}</p>
+              </div>
+            );
+          })}
+        </div>
       </div>
-
-
-      {/* ✅ Chat UI Container */}
-      <div className="max-w-2xl mx-auto space-y-6">
-        {chatMessages.map((msg, index) => (
-          <motion.div
-            key={index}
-            className={`flex ${msg.sender === "Nevara" ? "justify-start" : "justify-end"}`}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: index * 0.2 }}
-          >
-            <motion.div
-              className={`relative px-5 py-3 max-w-sm text-white transition-all duration-300 ${msg.sender === "Nevara"
-                  ? "bg-blue-500 text-left rounded-tr-lg rounded-br-lg rounded-bl-lg"
-                  : "bg-gray-700 text-right rounded-tl-lg rounded-br-lg rounded-bl-lg"
-                } shadow-md group`}
-              whileHover={{
-                scale: 1.05, // Slight pop effect
-                boxShadow: "0px 0px 20px rgba(105, 110, 2471, 1)", // Purple-Blue glow effect
-              }}
-            >
-              {msg.text}
-              {/* Optional: Sender Name on Top */}
-              <motion.div
-                className={`absolute -top-5 text-sm font-semibold transition-all duration-300 ${msg.sender === "Nevara" ? "text-blue-400" : "text-gray-400"
-                  }`}
-                whileHover={{ scale: 1.1 }} // Slight hover scale effect on sender name
-              >
-                {msg.sender}
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }

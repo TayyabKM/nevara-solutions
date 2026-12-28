@@ -1,4 +1,18 @@
-.react-international-phone-country-selector-dropdown__list-item--selected,
-.react-international-phone-country-selector-dropdown__list-item--focused {
-    color: black !important
+.site-phone {
+  --react-international-phone-height: 54px;
+  --react-international-phone-font-size: 17px;
+  --react-international-phone-border-radius: 12px;
+  --react-international-phone-border-color: var(--line);
+  --react-international-phone-background-color: var(--paper);
+  --react-international-phone-text-color: var(--ink);
+  --react-international-phone-dropdown-item-background-color: var(--paper);
+  --react-international-phone-dropdown-item-text-color: var(--ink);
+  --react-international-phone-selected-dropdown-item-background-color: var(--soft);
+  --react-international-phone-selected-dropdown-item-text-color: var(--ink);
+  --react-international-phone-country-selector-background-color-hover: var(--soft);
+}
+
+.site-phone .react-international-phone-input {
+  width: 100%;
+  min-width: 0;
 }

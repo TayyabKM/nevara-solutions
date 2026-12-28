@@ -2,7 +2,7 @@ import "../styles/globals.css";
 import FirebaseAnalytics from "../components/FirebaseAnalytic";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Outfit } from "next/font/google";
+import { Familjen_Grotesk, Figtree } from "next/font/google";
 import LayoutWrapper from "@/components/LayoutWrapper";
 
 export const metadata = {
@@ -10,16 +10,19 @@ export const metadata = {
   description: "Welcome to Nevara Solutions - Your go-to web solutions partner.",
 };
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
-});
+const display = Familjen_Grotesk({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display" });
+const body = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body" });
+
+// Sets light or dark before the page is drawn, so it does not flash
+const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body suppressHydrationWarning={true} className={`${outfit.className} bg-lightBg text-lightText dark:bg-black dark:text-darkText`}>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body suppressHydrationWarning={true} className={`${display.variable} ${body.variable} font-sans`}>
         <FirebaseAnalytics />
         <Analytics />
         <SpeedInsights />

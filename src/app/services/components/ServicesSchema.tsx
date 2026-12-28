@@ -10,7 +10,7 @@ export default function ServicesSchema() {
       "@type": "WebPage",
       "name": "Nevara - Services | Web, App & AI Development",
       "url": "https://nevarasolutions.com/services",
-      "description": "Nevara Solutions delivers scalable web, SaaS, mobile, and AI solutions to clients across the US, UK, Europe, and Middle East — driving business growth through expert development and marketing services.",
+      "description": "Nevara Solutions delivers scalable web, SaaS, mobile, and AI solutions to clients across the US, UK, Europe, and Middle East, driving business growth through expert development and marketing services.",
       "mainEntity": {
         "@type": "ItemList",
         "itemListElement": [

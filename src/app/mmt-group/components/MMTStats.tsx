@@ -24,7 +24,7 @@ export default function MMTStats() {
     <section className="relative py-10">
       <div className="container max-w-screen-xl mx-auto px-4">
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 rounded-2xl border border-black/5 dark:border-white/10 bg-gray-200/40 dark:bg-gray-700/40 backdrop-blur-md p-8"
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 rounded-2xl border border-black/5 dark:border-white/10 bg-soft p-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -33,7 +33,7 @@ export default function MMTStats() {
           {stats.map((stat) => (
             <motion.div key={stat.label} variants={itemVariants} className="flex flex-col items-center text-center gap-1">
               <div className="text-gradient font-bold text-3xl md:text-4xl">{stat.value}</div>
-              <div className="text-gray-600 dark:text-gray-400 text-sm md:text-base">{stat.label}</div>
+              <div className="text-muted text-sm md:text-base">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>

@@ -11,7 +11,7 @@ export default function HomepageSchema() {
       "@type": "WebPage",
       "name": "Nevara Solutions | Custom Web, App & AI Development Company",
       "url": "https://nevarasolutions.com",
-      "description": "We help startups and enterprises scale globally — with powerful custom software, mobile apps, SaaS platforms, and AI solutions tailored for clients across the US, UK, Europe, and the Emirates.",
+      "description": "We help startups and enterprises scale globally, with powerful custom software, mobile apps, SaaS platforms, and AI solutions tailored for clients across the US, UK, Europe, and the Emirates.",
       "mainEntity": {
         "@type": "ItemList",
         "itemListElement": [

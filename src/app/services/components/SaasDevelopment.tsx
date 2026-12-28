@@ -7,7 +7,7 @@ import TestimonialCTA from "./SaasDevelopment/TestimonialCTA";
 
 export default function SaasDevelopment() {
   return (
-    <div className="max-w-6xl mx-auto py-20 px-6">
+    <div className="pb-10">
       <SaasSchema />
       <Hero />
       <Features />

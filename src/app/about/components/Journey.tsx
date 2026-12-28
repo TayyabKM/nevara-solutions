@@ -31,7 +31,7 @@ export default function Journey() {
       <div className="absolute ecclipse -bottom-32 right-0 sm:-right-[-20px] size-[300px]" />
       {/* Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-16 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-16 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -42,7 +42,7 @@ export default function Journey() {
         <h3>The Story of Nevara Solutions</h3>
         <p>
           Nevara Solutions was founded in 2024 by Tayyab Kamboh with a mission to bridge the gap between digital products and business growth.
-          From launching high-performance websites and scalable SaaS platforms to building long-term client partnerships in the US, UK, Europe, and GCC — Nevara has become a strategic tech partner for startups and enterprises alike.
+          From launching high-performance websites and scalable SaaS platforms to building long-term client partnerships in the US, UK, Europe, and GCC, Nevara has become a strategic tech partner for startups and enterprises alike.
         </p>
         <p>
           Looking ahead, Nevara continues innovating in app development, AI automation, and performance marketing to help businesses thrive in a digital-first world.
@@ -53,7 +53,7 @@ export default function Journey() {
       {/* Timeline Container */}
       <div className="relative max-w-4xl mx-auto">
         {/* ✅ Vertical Line - Moves to Left on Mobile & Center on Desktop */}
-        <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-blue-500 to-purple-500 h-full"></div>
+        <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-1 bg-nevara h-full"></div>
 
         {/* ✅ Process Steps */}
         <div className="flex flex-col space-y-16">
@@ -68,13 +68,13 @@ export default function Journey() {
               transition={{ duration: 0.5, delay: index * 0.2 }}
             >
               {/* ✅ Timeline Dot - Fully Left on Mobile, Centered on Desktop */}
-              <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 size-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full shadow-md"></div>
+              <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 size-6 bg-nevara rounded-full"></div>
 
               {/* ✅ Step Content - Adjusted Spacing to Avoid Overlapping */}
-              <div className="w-[85%] md:w-[45%] bg-gray-800/50 border border-gray-700 p-6 rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-blue-500/40 ml-10 md:ml-0">
-                <h3 className="text-xl font-bold text-lightText dark:text-darkText">{step.year}</h3>
-                <h4 className="text-lg font-semibold text-gradient dark:text-blue-400 mt-1">{step.title}</h4>
-                <p className="mt-2 text-gray-300">{step.description}</p>
+              <div className="w-[85%] md:w-[45%] bg-soft p-6 rounded-xl transition-all duration-300 hover:scale-105 ml-10 md:ml-0">
+                <h3 className="text-xl font-bold text-ink">{step.year}</h3>
+                <h4 className="text-lg font-semibold text-gradient text-brand mt-1">{step.title}</h4>
+                <p className="mt-2 text-muted">{step.description}</p>
               </div>
             </motion.div>
           ))}
