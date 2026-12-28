@@ -1,0 +1,1447 @@
+[
+  {
+    "id": 2,
+    "name": "Blue Heron Trading LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1000",
+      "licenceAuthority": "",
+      "address": "Office 4, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1000",
+      "licenceAuthority": "",
+      "address": "Office 4, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100422583866203",
+      "licenceAuthority": "ADDED (sample)"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Palm Crest Electronics FZE",
+    "received": {
+      "trn": "100390996030803",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 12, Sample Building",
+      "city": "Dubai",
+      "emirate": "DUBAI"
+    },
+    "corrected": {
+      "trn": "100390996030803",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 12, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2003",
+      "licenceAuthority": "DED (sample)"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Silver Dune Auto Parts LLC",
+    "received": {
+      "trn": "100-5181 90937803",
+      "licenceNumber": "SAMPLE1002",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 12, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHARJAH"
+    },
+    "corrected": {
+      "trn": "100518190937803",
+      "licenceNumber": "SAMPLE1002",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 12, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 5,
+    "name": "Northgate Building Materials LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1003",
+      "licenceAuthority": "",
+      "address": "Office 3, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1003",
+      "licenceAuthority": "",
+      "address": "Office 3, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100424959665503",
+      "licenceAuthority": "SEDD (sample)"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Amber Falcon Logistics LLC",
+    "received": {
+      "trn": "100895559797103",
+      "licenceNumber": "SAMPLE1004",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100895559797103",
+      "licenceNumber": "SAMPLE1004",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "addressMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "address": "Office 6, Sample Building"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Coral Bay Packaging LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 32, Sample Building",
+      "city": "Ajman",
+      "emirate": "Ajman"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 32, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100426543531703",
+      "licenceNumber": "SAMPLE2007",
+      "licenceAuthority": "Ajman DED (sample)"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Desert Lark Foodstuff Trading LLC",
+    "received": {
+      "trn": "100684268465603",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 32, Sample Building",
+      "city": "Ajman",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "100684268465603",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 32, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "noReply",
+    "replies": {}
+  },
+  {
+    "id": 9,
+    "name": "Harbour Nine Furniture LLC",
+    "received": {
+      "trn": "100440268599503",
+      "licenceNumber": "SAMPLE1007",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 4, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100440268599503",
+      "licenceNumber": "SAMPLE1007",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 4, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 10,
+    "name": "Oryx Lane Trading LLC",
+    "received": {
+      "trn": "100-6661 76031303",
+      "licenceNumber": "SAMPLE1008",
+      "licenceAuthority": "",
+      "address": "Office 35, Sample Building",
+      "city": "Ajman",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "100666176031303",
+      "licenceNumber": "SAMPLE1008",
+      "licenceAuthority": "",
+      "address": "Office 35, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceAuthority": "Ajman DED (sample)"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Pearl Anchor Electronics FZE",
+    "received": {
+      "trn": "100-9013 96245903",
+      "licenceNumber": "SAMPLE1009",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 31, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "100901396245903",
+      "licenceNumber": "SAMPLE1009",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 31, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 12,
+    "name": "Sand Compass Auto Parts LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 6, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 6, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100430503197203",
+      "licenceNumber": "SAMPLE2012"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Cedar Point Building Materials LLC",
+    "received": {
+      "trn": "100852538885303",
+      "licenceNumber": "SAMPLE1011",
+      "licenceAuthority": "",
+      "address": "Office 26, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "100852538885303",
+      "licenceNumber": "SAMPLE1011",
+      "licenceAuthority": "",
+      "address": "Office 26, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceAuthority": "ADDED (sample)"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Golden Kite Logistics LLC",
+    "received": {
+      "trn": "100387500474303",
+      "licenceNumber": "SAMPLE1012",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 24, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100387500474303",
+      "licenceNumber": "SAMPLE1012",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 24, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 15,
+    "name": "Marble Arc Packaging LLC",
+    "received": {
+      "trn": "100373537990703",
+      "licenceNumber": "SAMPLE1013",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "DUBAI"
+    },
+    "corrected": {
+      "trn": "100373537990703",
+      "licenceNumber": "SAMPLE1013",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "addressMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "address": "Office 15, Sample Building"
+    }
+  },
+  {
+    "id": 16,
+    "name": "Saffron Hill Foodstuff Trading LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 10, Sample Building",
+      "city": "Sharjah",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 10, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100433670929603",
+      "licenceNumber": "SAMPLE2016"
+    }
+  },
+  {
+    "id": 17,
+    "name": "Lantern House Furniture LLC",
+    "received": {
+      "trn": "100-5288 20018203",
+      "licenceNumber": "SAMPLE1015",
+      "licenceAuthority": "",
+      "address": "Office 19, Sample Building",
+      "city": "Ajman",
+      "emirate": "Ajman"
+    },
+    "corrected": {
+      "trn": "100528820018203",
+      "licenceNumber": "SAMPLE1015",
+      "licenceAuthority": "",
+      "address": "Office 19, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceAuthority": "Ajman DED (sample)"
+    }
+  },
+  {
+    "id": 18,
+    "name": "Crescent Oak Trading LLC",
+    "received": {
+      "trn": "100486205798603",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 29, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "100486205798603",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 29, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2018",
+      "licenceAuthority": "ADDED (sample)"
+    }
+  },
+  {
+    "id": 19,
+    "name": "Copper Tide Electronics FZE",
+    "received": {
+      "trn": "100222791805803",
+      "licenceNumber": "SAMPLE1017",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100222791805803",
+      "licenceNumber": "SAMPLE1017",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "addressMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "noReply",
+    "replies": {}
+  },
+  {
+    "id": 20,
+    "name": "Willow Gate Auto Parts LLC",
+    "received": {
+      "trn": "100187801759803",
+      "licenceNumber": "",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 33, Sample Building",
+      "city": "Dubai",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "100187801759803",
+      "licenceNumber": "",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 33, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2020"
+    }
+  },
+  {
+    "id": 21,
+    "name": "Indigo Reef Building Materials LLC",
+    "received": {
+      "trn": "100837261675103",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "100837261675103",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "addressMissing",
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "address": "Office 21, Sample Building",
+      "licenceNumber": "SAMPLE2021"
+    }
+  },
+  {
+    "id": 22,
+    "name": "Ivory Trail Logistics LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1020",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 21, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1020",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 21, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100438422528203"
+    }
+  },
+  {
+    "id": 23,
+    "name": "Granite Sky Packaging LLC",
+    "received": {
+      "trn": "10005877065890",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 7, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "10005877065890",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 7, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnWrongFormat",
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100439214461303",
+      "licenceNumber": "SAMPLE2023"
+    }
+  },
+  {
+    "id": 24,
+    "name": "Blue Heron Electronics FZE",
+    "received": {
+      "trn": "100024264628803",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 28, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "100024264628803",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 28, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2024",
+      "licenceAuthority": "ADDED (sample)"
+    }
+  },
+  {
+    "id": 25,
+    "name": "Palm Crest Auto Parts LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1023",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 3, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1023",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 3, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100440798327503"
+    }
+  },
+  {
+    "id": 26,
+    "name": "Silver Dune Building Materials LLC",
+    "received": {
+      "trn": "10012402344830",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "10012402344830",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "trnWrongFormat",
+      "addressMissing",
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100441590260603",
+      "address": "Office 26, Sample Building",
+      "licenceNumber": "SAMPLE2026"
+    }
+  },
+  {
+    "id": 27,
+    "name": "Northgate Logistics LLC",
+    "received": {
+      "trn": "100088387371603",
+      "licenceNumber": "SAMPLE1025",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 14, Sample Building",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100088387371603",
+      "licenceNumber": "SAMPLE1025",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 14, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 28,
+    "name": "Amber Falcon Packaging LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1026",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 19, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1026",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 19, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "noReply",
+    "replies": {}
+  },
+  {
+    "id": 29,
+    "name": "Coral Bay Foodstuff Trading LLC",
+    "received": {
+      "trn": "100072247045503",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 23, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "100072247045503",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 23, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2029"
+    }
+  },
+  {
+    "id": 30,
+    "name": "Desert Lark Furniture LLC",
+    "received": {
+      "trn": "10061748338010",
+      "licenceNumber": "SAMPLE1028",
+      "licenceAuthority": "",
+      "address": "",
+      "city": "Abu Dhabi",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "10061748338010",
+      "licenceNumber": "SAMPLE1028",
+      "licenceAuthority": "",
+      "address": "",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnWrongFormat",
+      "addressMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100444757993003",
+      "address": "Office 30, Sample Building",
+      "licenceAuthority": "ADDED (sample)"
+    }
+  },
+  {
+    "id": 31,
+    "name": "Harbour Nine Trading LLC",
+    "received": {
+      "trn": "100198296572403",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 28, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100198296572403",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 28, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2031"
+    }
+  },
+  {
+    "id": 32,
+    "name": "Oryx Lane Electronics FZE",
+    "received": {
+      "trn": "100889093100203",
+      "licenceNumber": "SAMPLE1030",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "",
+      "city": "",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100889093100203",
+      "licenceNumber": "SAMPLE1030",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "",
+      "city": "",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "addressMissing",
+      "cityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "address": "Office 32, Sample Building",
+      "city": "Sharjah"
+    }
+  },
+  {
+    "id": 33,
+    "name": "Pearl Anchor Auto Parts LLC",
+    "received": {
+      "trn": "100740718818103",
+      "licenceNumber": "SAMPLE1031",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 14, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100740718818103",
+      "licenceNumber": "SAMPLE1031",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 14, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 34,
+    "name": "Sand Compass Building Materials LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1032",
+      "licenceAuthority": "Ajman DED (sample)",
+      "address": "Office 1, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJMAN"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1032",
+      "licenceAuthority": "Ajman DED (sample)",
+      "address": "Office 1, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "trnMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100447925725403"
+    }
+  },
+  {
+    "id": 35,
+    "name": "Cedar Point Logistics LLC",
+    "received": {
+      "trn": "100413748477703",
+      "licenceNumber": "SAMPLE1033",
+      "licenceAuthority": "Ajman DED (sample)",
+      "address": "",
+      "city": "Ajman",
+      "emirate": "Ajman"
+    },
+    "corrected": {
+      "trn": "100413748477703",
+      "licenceNumber": "SAMPLE1033",
+      "licenceAuthority": "Ajman DED (sample)",
+      "address": "",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "addressMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "address": "Office 35, Sample Building"
+    }
+  },
+  {
+    "id": 36,
+    "name": "Golden Kite Packaging LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 33, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 33, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100449509591603",
+      "licenceNumber": "SAMPLE2036"
+    }
+  },
+  {
+    "id": 37,
+    "name": "Marble Arc Foodstuff Trading LLC",
+    "received": {
+      "trn": "100-5377 60207703",
+      "licenceNumber": "SAMPLE1035",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100537760207703",
+      "licenceNumber": "SAMPLE1035",
+      "licenceAuthority": "DED (sample)",
+      "address": "",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "addressMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "noReply",
+    "replies": {}
+  },
+  {
+    "id": 38,
+    "name": "Saffron Hill Furniture LLC",
+    "received": {
+      "trn": "100-5613 04451603",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 4, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "100561304451603",
+      "licenceNumber": "",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 4, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2038"
+    }
+  },
+  {
+    "id": 39,
+    "name": "Lantern House Trading LLC",
+    "received": {
+      "trn": "100423468535603",
+      "licenceNumber": "SAMPLE1037",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 36, Sample Building",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100423468535603",
+      "licenceNumber": "SAMPLE1037",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 36, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 40,
+    "name": "Crescent Oak Electronics FZE",
+    "received": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 17, Sample Building",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 17, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100452677324003",
+      "licenceNumber": "SAMPLE2040",
+      "licenceAuthority": "DED (sample)"
+    }
+  },
+  {
+    "id": 41,
+    "name": "Copper Tide Auto Parts LLC",
+    "received": {
+      "trn": "100478612213803",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 29, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100478612213803",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 29, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2041"
+    }
+  },
+  {
+    "id": 42,
+    "name": "Willow Gate Building Materials LLC",
+    "received": {
+      "trn": "100312581535403",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 34, Sample Building",
+      "city": "Sharjah",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "100312581535403",
+      "licenceNumber": "",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 34, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2042"
+    }
+  },
+  {
+    "id": 43,
+    "name": "Indigo Reef Logistics LLC",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1041",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 20, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1041",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 20, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "trn": "100455053123303"
+    }
+  },
+  {
+    "id": 44,
+    "name": "Ivory Trail Packaging LLC",
+    "received": {
+      "trn": "100206797016803",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 34, Sample Building",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100206797016803",
+      "licenceNumber": "",
+      "licenceAuthority": "",
+      "address": "Office 34, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [
+      "licenceNumberMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "licenceNumber": "SAMPLE2044",
+      "licenceAuthority": "DED (sample)"
+    }
+  },
+  {
+    "id": 45,
+    "name": "Granite Sky Foodstuff Trading LLC",
+    "received": {
+      "trn": "100718002390403",
+      "licenceNumber": "SAMPLE1043",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 7, Sample Building",
+      "city": "Dubai",
+      "emirate": "Dubai"
+    },
+    "corrected": {
+      "trn": "100718002390403",
+      "licenceNumber": "SAMPLE1043",
+      "licenceAuthority": "DED (sample)",
+      "address": "Office 7, Sample Building",
+      "city": "Dubai",
+      "emirate": "DXB"
+    },
+    "problems": [],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {}
+  },
+  {
+    "id": 46,
+    "name": "Blue Heron Auto Parts LLC",
+    "received": {
+      "trn": "100643900847403",
+      "licenceNumber": "SAMPLE1044",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 16, Sample Building",
+      "city": "",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "100643900847403",
+      "licenceNumber": "SAMPLE1044",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "Office 16, Sample Building",
+      "city": "",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "cityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": null,
+    "outcome": "ready",
+    "replies": {
+      "city": "Sharjah"
+    }
+  },
+  {
+    "id": 47,
+    "name": "Palm Crest Building Materials LLC",
+    "received": {
+      "trn": "100400376143603",
+      "licenceNumber": "",
+      "licenceAuthority": "Ajman DED (sample)",
+      "address": "Office 26, Sample Building",
+      "city": "Ajman",
+      "emirate": ""
+    },
+    "corrected": {
+      "trn": "100400376143603",
+      "licenceNumber": "",
+      "licenceAuthority": "Ajman DED (sample)",
+      "address": "Office 26, Sample Building",
+      "city": "Ajman",
+      "emirate": "AJM"
+    },
+    "problems": [
+      "licenceNumberMissing"
+    ],
+    "smallErrorCorrected": true,
+    "repeatOf": null,
+    "outcome": "noReply",
+    "replies": {}
+  },
+  {
+    "id": 48,
+    "name": "NORTHGATE BUILDING MATERIALS L.L.C",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1003",
+      "licenceAuthority": "",
+      "address": "Office 3, Sample Building",
+      "city": "Sharjah",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1003",
+      "licenceAuthority": "",
+      "address": "Office 3, Sample Building",
+      "city": "Sharjah",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": 5,
+    "outcome": "merged",
+    "replies": {}
+  },
+  {
+    "id": 49,
+    "name": "CEDAR POINT BUILDING MATERIALS L.L.C",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1011",
+      "licenceAuthority": "",
+      "address": "Office 26, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1011",
+      "licenceAuthority": "",
+      "address": "Office 26, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing",
+      "licenceAuthorityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": 13,
+    "outcome": "merged",
+    "replies": {}
+  },
+  {
+    "id": 50,
+    "name": "IVORY TRAIL LOGISTICS L.L.C",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1020",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 21, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "Abu Dhabi"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1020",
+      "licenceAuthority": "ADDED (sample)",
+      "address": "Office 21, Sample Building",
+      "city": "Abu Dhabi",
+      "emirate": "AUH"
+    },
+    "problems": [
+      "trnMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": 22,
+    "outcome": "merged",
+    "replies": {}
+  },
+  {
+    "id": 51,
+    "name": "ORYX LANE ELECTRONICS F.Z.E",
+    "received": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1030",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "",
+      "city": "",
+      "emirate": "Sharjah"
+    },
+    "corrected": {
+      "trn": "",
+      "licenceNumber": "SAMPLE1030",
+      "licenceAuthority": "SEDD (sample)",
+      "address": "",
+      "city": "",
+      "emirate": "SHJ"
+    },
+    "problems": [
+      "trnMissing",
+      "addressMissing",
+      "cityMissing"
+    ],
+    "smallErrorCorrected": false,
+    "repeatOf": 32,
+    "outcome": "merged",
+    "replies": {}
+  }
+]
