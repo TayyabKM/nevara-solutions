@@ -40,16 +40,16 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-4 md:px-5">
       <div className="mx-auto max-w-[1280px] overflow-hidden rounded-2xl bg-paper text-ink shadow-[0_10px_30px_-12px_rgba(10,4,40,0.45)]">
-        <div className="flex h-[64px] items-center justify-between gap-2 pl-4 pr-2 sm:pl-5">
+        <div className="flex h-[64px] items-center justify-between gap-2 pl-4 pr-2 max-[400px]:gap-1 max-[400px]:pl-3 max-[400px]:pr-1 sm:pl-5">
           <Link href="/" aria-label="Nevara Solutions home" className="shrink-0">
-            <Logo />
+            <Logo className="max-[400px]:h-auto max-[400px]:w-[92px]" />
           </Link>
           <nav aria-label="Main" className="hidden items-center lg:flex">
             {links}
           </nav>
           <div className="flex items-center gap-1">
             <ThemeSwitcher />
-            <Link href="/contact" className="btn btn-main whitespace-nowrap !min-h-12 !px-5 !text-base max-sm:!px-3.5 max-sm:!text-[15px]">
+            <Link href="/contact" className="btn btn-main whitespace-nowrap !min-h-12 !px-5 !text-base max-sm:!px-3.5 max-sm:!text-[15px] max-[400px]:!px-2.5 max-[400px]:!text-sm">
               Start a project
             </Link>
             <button

@@ -10,8 +10,11 @@ import Logo from "./Logo";
 
 const IDEAS = ["a website for my clinic", "an online store", "a booking app", "more customers from Google"];
 
+// These pages have their own way to get in touch
+const PAGES_WITHOUT_FORM = ["/contact", "/customer-list-check"];
+
 export default function Footer() {
-  const showForm = usePathname() !== "/contact";
+  const showForm = !PAGES_WITHOUT_FORM.includes(usePathname());
 
   return (
     <footer className="field-violet overflow-hidden">

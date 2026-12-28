@@ -18,11 +18,8 @@ export default function TaxNumberTest() {
       <div className="mx-auto grid max-w-[1160px] items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
         <div>
           <h2 className="mb-3 text-[26px] font-semibold leading-tight md:text-4xl">Test a tax number</h2>
-          <p className="mb-3 text-slate-300">
-            Paste one from your own list. The check runs on this page, and the number is not sent or saved.
-          </p>
           <p className="text-slate-300">
-            It checks the format only, not whether the number is registered.
+            Paste one from your own list. The check runs on this page, and the number is not sent or saved.
           </p>
         </div>
 

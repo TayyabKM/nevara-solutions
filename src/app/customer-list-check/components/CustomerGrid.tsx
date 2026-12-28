@@ -26,10 +26,10 @@ const STATUS_LABELS: Record<TileStatus, string> = {
 };
 
 const STATUS_STYLES: Record<TileStatus, string> = {
-  missing: "bg-red-500 dark:bg-red-400",
-  ready: "bg-green-600 dark:bg-green-400",
-  noReply: "bg-amber-500 dark:bg-amber-400",
-  merged: "scale-[0.7] bg-red-500 opacity-[0.16] dark:bg-red-400 dark:opacity-30",
+  missing: "bg-red-500 dark:bg-red-700",
+  ready: "bg-green-600 dark:bg-green-700",
+  noReply: "bg-amber-500 dark:bg-amber-700",
+  merged: "scale-[0.7] bg-red-500 opacity-[0.16] dark:bg-red-700 dark:opacity-40",
 };
 
 export default function CustomerGrid({ tiles, selectedId, staggerMs, onSelect }: CustomerGridProps) {

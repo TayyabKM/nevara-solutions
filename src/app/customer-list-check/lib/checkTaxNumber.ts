@@ -11,7 +11,7 @@ export function checkTaxNumber(value: string): TaxNumberResult {
   if (!typed) {
     return {
       status: "empty",
-      message: "This checks the format only. We look up the registered name by hand.",
+      message: "This checks the format only, not whether the number is registered. We look up the registered name by hand.",
     };
   }
   if (/[a-z]/i.test(cleaned)) {
