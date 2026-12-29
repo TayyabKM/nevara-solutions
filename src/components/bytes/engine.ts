@@ -1,6 +1,6 @@
 import { SHAPES, type ShapeName } from "./shapes";
 
-const COUNT = 5600;
+export const COUNT = 5600;
 const DUST = 150;
 
 const VERT = `#version 300 es
@@ -63,7 +63,7 @@ function cube() {
   return new Float32Array(out);
 }
 
-function shapeData(name: ShapeName, seed: number) {
+export function shapeData(name: ShapeName, seed: number) {
   const voxels = SHAPES[name]();
   const rnd = random(seed);
   for (let i = voxels.length - 1; i > 0; i--) {
@@ -104,6 +104,17 @@ export interface BytesOptions {
   progress?: () => number;
 }
 
+/** The resting angle of the artwork */
+export const YAW = -0.42;
+export const PITCH = 0.2;
+
+export const shapeSeed = (index: number) => 11 + index * 97;
+
+/** Size of one block in pixels, so that the shape fits its place */
+export const unitSize = (width: number, height: number, place: Layout) =>
+  Math.min((width * place.w) / 68, (height * place.h) / 58);
+
+/** Returns null when this browser cannot run WebGL2. */
 export function startBytes(canvas: HTMLCanvasElement, { shapes, layout, progress = () => 0 }: BytesOptions) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!context) return null;
@@ -147,7 +158,7 @@ export function startBytes(canvas: HTMLCanvasElement, { shapes, layout, progress
   upload(dirs);
   attribute(6, 4, 4, 0, true);
 
-  const buffers = shapes.map((name, i) => upload(shapeData(name, 11 + i * 97)));
+  const buffers = shapes.map((name, i) => upload(shapeData(name, shapeSeed(i))));
   const bindPair = (from: number, to: number) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffers[from]);
     attribute(2, 4, 7, 0, true);
@@ -178,7 +189,7 @@ export function startBytes(canvas: HTMLCanvasElement, { shapes, layout, progress
     canvas.height = Math.round(height * ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
     place = layout(width, height);
-    const unit = Math.min((width * place.w) / 68, (height * place.h) / 58);
+    const unit = unitSize(width, height, place);
     sx = (unit * 2) / width;
     sy = (unit * 2) / height;
   };
@@ -196,8 +207,8 @@ export function startBytes(canvas: HTMLCanvasElement, { shapes, layout, progress
       dragYaw += (0 - dragYaw) * ease(1.6);
       dragPitch += (0 - dragPitch) * ease(1.6);
     }
-    yaw += (-0.42 + pointer.tiltX * 0.28 + dragYaw - yaw) * ease(9);
-    pitch += (0.2 + pointer.tiltY * 0.16 + dragPitch - pitch) * ease(9);
+    yaw += (YAW + pointer.tiltX * 0.28 + dragYaw - yaw) * ease(9);
+    pitch += (PITCH + pointer.tiltY * 0.16 + dragPitch - pitch) * ease(9);
 
     const from = Math.min(Math.floor(current), Math.max(0, shapes.length - 2));
     if (from !== pair) {

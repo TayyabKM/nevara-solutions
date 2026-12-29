@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { navlinks } from "@/constants/navlinks";
+import type { navlinks } from "@/constants/navlinks";
 import { saveBrief } from "@/lib/brief";
 import ByteWord from "./ByteWord";
 import Logo from "./Logo";
@@ -13,7 +13,7 @@ const IDEAS = ["a website for my clinic", "an online store", "a booking app", "m
 // These pages have their own way to get in touch
 const PAGES_WITHOUT_FORM = ["/contact", "/customer-list-check"];
 
-export default function Footer() {
+export default function Footer({ links }: { links: typeof navlinks }) {
   const showForm = !PAGES_WITHOUT_FORM.includes(usePathname());
 
   return (
@@ -30,7 +30,7 @@ export default function Footer() {
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-12 gap-y-1">
-            {navlinks.map((link) => (
+            {links.map((link) => (
               <Link key={link.href} href={link.href} className="py-1.5 font-medium underline-offset-4 hover:underline">{link.name}</Link>
             ))}
           </nav>

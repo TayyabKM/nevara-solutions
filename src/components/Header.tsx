@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiMenu, FiX } from "react-icons/fi";
-import { navlinks } from "@/constants/navlinks";
+import type { navlinks } from "@/constants/navlinks";
 import Logo from "./Logo";
 import ThemeSwitcher from "./ThemeSwitcher";
 
-export default function Header() {
+export default function Header({ links: pages }: { links: typeof navlinks }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -21,7 +21,7 @@ export default function Header() {
     return () => window.removeEventListener("keydown", close);
   }, [open]);
 
-  const links = navlinks
+  const links = pages
     .filter((link) => link.href !== "/")
     .map((link) => {
       const current = pathname === link.href || pathname.startsWith(`${link.href}/`);
