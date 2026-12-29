@@ -20,7 +20,7 @@ export default function ExpandingFeatures() {
 
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-12 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-12 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -35,17 +35,17 @@ export default function ExpandingFeatures() {
         {features.map((feature, index) => (
           <motion.div
             key={index}
-            className="relative p-5 bg-gray-800/50 border border-gray-700 rounded-lg shadow-md transition-all duration-300 hover:bg-gray-900/80 hover:border-blue-500 hover:scale-105"
+            className="relative p-5 bg-soft rounded-lg transition-all duration-300 hover:bg-gray-900/80 hover:border-blue-500 hover:scale-105"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             {/* ✅ Feature Title */}
-            <h3 className="text-xl font-bold text-white">{feature.title}</h3>
+            <h3 className="text-xl font-bold text-ink">{feature.title}</h3>
 
             {/* ✅ Expanded Content (Always Visible) */}
-            <p className="mt-2 text-gray-300">{feature.description}</p>
+            <p className="mt-2 text-muted">{feature.description}</p>
           </motion.div>
         ))}
       </div>

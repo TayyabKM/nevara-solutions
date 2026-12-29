@@ -17,7 +17,7 @@ export default function Counter() {
     <section className="relative w-full py-20 px-6 md:px-12 lg:px-24">
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-16 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-16 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -35,14 +35,14 @@ export default function Counter() {
         {achievements.map((item, index) => (
           <motion.div
             key={index}
-            className="flex flex-col items-center text-center p-6 bg-gray-800/50 border border-gray-700 rounded-xl shadow-lg hover:shadow-blue-500/30 transition-all"
+            className="flex flex-col items-center text-center p-6 bg-soft rounded-xl transition-all"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.2 }}
           >
             {/* ✅ Icon */}
-            <div className="size-16 bg-background-gradient rounded-full flex items-center justify-center p-4 shadow-lg mb-4">
+            <div className="size-16 bg-nevara rounded-full flex items-center justify-center p-4 mb-4">
               <Image src={item.icon} alt={item.title} width={40} height={40} />
             </div>
 
@@ -50,7 +50,7 @@ export default function Counter() {
             <AnimatedCounter targetValue={item.value} isPercentage={item.isPercentage} />
 
             {/* ✅ Title */}
-            <h3 className="text-xl font-bold text-lightText dark:text-darkText mt-2">{item.title}</h3>
+            <h3 className="text-xl font-bold text-ink mt-2">{item.title}</h3>
           </motion.div>
         ))}
       </div>
@@ -93,7 +93,7 @@ function AnimatedCounter({ targetValue, isPercentage }: { targetValue: number; i
   }, [targetValue, hasAnimated]);
 
   return (
-    <motion.span ref={counterRef} className="text-4xl md:text-5xl font-bold text-white">
+    <motion.span ref={counterRef} className="text-4xl md:text-5xl font-bold text-ink">
       {count}
       {isPercentage ? "%" : "+"}
     </motion.span>

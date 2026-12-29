@@ -22,8 +22,6 @@ export async function POST(req: Request) {
       auth: auth,
     });
 
-    console.log({ auth, email, location });
-
     const emailHTML = `
       <h2>New Lead Form Submission</h2>
       <p><strong>Email:</strong> ${email}</p>

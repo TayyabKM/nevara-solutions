@@ -8,14 +8,14 @@ const steps = [
   {
     number: "01",
     title: "Your Vision",
-    description: "We collaborate closely to understand your goals and translate them into a strategic, scalable website blueprint — tailored for your brand and market.",
+    description: "We collaborate closely to understand your goals and translate them into a strategic, scalable website blueprint, tailored for your brand and market.",
     icon: "/icons/vision.png",
   },
   {
     number: "02",
     title: "Our Expertise",
     description:
-      "Using technologies like React, Next.js, and Astro, our developers turn your vision into a fast, secure, and high-performing custom website — with full transparency at every step.",
+      "Using technologies like React, Next.js, and Astro, our developers turn your vision into a fast, secure, and high-performing custom website, with full transparency at every step.",
     icon: "/icons/experiment.png",
   },
   {
@@ -35,7 +35,7 @@ export default function Process() {
 
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-16 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-16 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -49,25 +49,25 @@ export default function Process() {
         {steps.map((step, index) => (
           <motion.div
             key={index}
-            className="relative bg-gray-800/50 border border-gray-700 p-6 rounded-xl shadow-lg flex flex-col items-center text-center"
+            className="relative bg-soft p-6 rounded-xl flex flex-col items-center text-center"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.2 }}
           >
             {/* ✅ Step Number */}
-            <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 text-lightText dark:text-darkText text-lg font-bold size-12 flex items-center justify-center rounded-full shadow-md">
+            <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-nevara text-white text-lg font-bold size-12 flex items-center justify-center rounded-full">
               {step.number}
             </div>
 
             {/* ✅ Step Icon */}
-            <div className="size-20 bg-background-gradient rounded-full flex items-center justify-center p-5 shadow-lg mb-4">
+            <div className="size-20 bg-nevara rounded-full flex items-center justify-center p-5 mb-4">
               <Image src={step.icon} alt={step.title} width={50} height={50} />
             </div>
 
             {/* ✅ Step Content */}
-            <h3 className="text-2xl font-bold text-lightText dark:text-darkText">{step.title}</h3>
-            <p className="mt-2  text-lightText dark:text-gray-400">{step.description}</p>
+            <h3 className="text-2xl font-bold text-ink">{step.title}</h3>
+            <p className="mt-2  text-muted">{step.description}</p>
           </motion.div>
         ))}
       </div>

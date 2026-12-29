@@ -11,7 +11,7 @@ export default function SaasSchema() {
       "@type": "WebPage",
       "name": "Nevara - SaaS Product Development",
       "url": "https://nevarasolutions.com/services/saas-product-development",
-      "description": "Launch secure, scalable SaaS products with Nevara Solutions. From MVP to enterprise-ready platforms, we build cloud-based systems with custom dashboards, APIs, and automation—trusted by businesses in the US, UK, Europe, and GCC.",
+      "description": "Launch secure, scalable SaaS products with Nevara Solutions. From MVP to enterprise-ready platforms, we build cloud-based systems with custom dashboards, APIs, and automation, trusted by businesses in the US, UK, Europe, and GCC.",
       "about": {
         "@type": "Thing",
         "name": "SaaS Product Development Services"

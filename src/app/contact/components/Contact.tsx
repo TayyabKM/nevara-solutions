@@ -1,269 +1,159 @@
 "use client";
 
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
-import { db, collection, addDoc, serverTimestamp } from "@/lib/firebase";
-import { analytics } from "@/lib/firebase";
 import { logEvent } from "firebase/analytics";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import "../index.css";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FiMail } from "react-icons/fi";
+import Bytes from "@/components/bytes/Bytes";
+import { addDoc, analytics, collection, db, serverTimestamp } from "@/lib/firebase";
+import { readBrief } from "@/lib/brief";
 import getUserLocation from "@/utils/getUserLocation";
+import "../index.css";
+
+const SERVICES = [
+  { value: "web-development", label: "Website or online store" },
+  { value: "app-development", label: "Mobile app" },
+  { value: "saas-product", label: "SaaS product" },
+  { value: "digital-marketing", label: "Marketing and branding" },
+  { value: "other", label: "Something else" },
+];
+
+const EMPTY = { name: "", email: "", phone: "", company: "", service: "", message: "", freeAudit: false };
 
 export default function ContactPage() {
   return (
-    <div className="relative py-32 px-6 md:px-12 lg:px-24 flex flex-col items-center">
-      <div className="absolute ecclipse -top-32 -left-[150px] size-[300px]" />
-      <div className="absolute ecclipse -bottom-32 right-0 sm:-right-[-5px] size-[300px]" />
-      {/* Page Title */}
-      <motion.div className="max-w-4xl text-center" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <h1 className="text-4xl md:text-5xl font-bold text-lightText dark:text-darkText">
-          Let’s <span className="text-gradient">Connect</span>
-        </h1>
-        <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">Tell us about your project. Let’s see how we can help!</p>
-      </motion.div>
-      <div className="sr-only">
-  <h3>Contact Nevara Solutions</h3>
-  <p>
-    Reach out to Nevara Solutions for website development, app development, SaaS product builds, or digital marketing.
-    We serve clients globally, including the US, UK, Europe, and GCC.
-  </p>
-  <p>
-    Our team offers free consultations, personalized roadmaps, and interest-free installment plans to make getting started seamless.
-  </p>
-</div>
-
-
-      {/* Contact Form & Contact Info */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12 max-w-5xl mx-auto items-center">
+    <section className="field-sun relative overflow-hidden">
+      <div className="wrap grid gap-10 pb-20 pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-36">
+        <div className="relative flex min-w-0 touch-pan-y select-none flex-col">
+          <h1 className="display text-[clamp(40px,6vw,86px)]">Tell us what you want to build</h1>
+          <p className="mt-5 max-w-[42ch] text-lg leading-relaxed">The first consultation is free. Interest free installment plans are available on selected projects.</p>
+          <div className="relative my-6 min-h-[240px] flex-1 lg:min-h-[320px]">
+            <Bytes shapes={["chat"]} layout={() => ({ x: 0, y: 0, w: 0.95, h: 1 })} />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="https://wa.me/923498476179" target="_blank" rel="noopener noreferrer" className="btn btn-invert"><FaWhatsapp /> WhatsApp</a>
+            <a href="mailto:info@nevarasolutions.com" className="btn btn-line"><FiMail /> Email</a>
+            <a href="https://www.linkedin.com/company/nevara-solutions" target="_blank" rel="noopener noreferrer" className="btn btn-line"><FaLinkedinIn /> LinkedIn</a>
+          </div>
+        </div>
         <ContactForm />
-        <ContactOptions />
       </div>
-    </div>
+    </section>
   );
 }
 
-/* ✅ Contact Form */
 function ContactForm() {
-  const initialData = {
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    service: "",
-    message: "",
-    freeAudit: false,
-  };
-  const [formData, setFormData] = useState(initialData);
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [started, setStarted] = useState(false);
 
-  const [loading, setLoading] = useState(false);
+  // Fill in what the visitor already chose in the builder or typed in the footer
+  useEffect(() => {
+    const brief = readBrief();
+    if (brief) setForm((old) => ({ ...old, service: brief.service || old.service, message: brief.message || old.message }));
+  }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-
-    // Name: Allow only letters
-    if (name === "name" && /[^a-zA-Z\s]/.test(value)) return;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    if (analytics && name === "name") {
-      logEvent(analytics, "contact_form_start");
-      console.log("📊 G4A: Contact form interaction started.");
+  const change = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = event.target;
+    setForm((old) => ({ ...old, [name]: value }));
+    if (!started) {
+      setStarted(true);
+      if (analytics) logEvent(analytics, "contact_form_start");
     }
   };
 
-  // Handle Phone Input Change (Auto-formats the number)
-  const handlePhoneChange = (value: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      phone: value,
-    }));
-  };
-
-  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      freeAudit: e.target.checked,
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setStatus("sending");
     try {
-      const userLocation = await getUserLocation();
-
-      if (analytics) {
-        logEvent(analytics, "contact_form_submit", { service: formData.service });
-        console.log("📊 G4A: Contact form submitted.");
-      }
-
-      // Store data in Firestore
-      await addDoc(collection(db, "contact_submissions"), {
-        ...formData,
-        timestamp: serverTimestamp(),
-        location: userLocation,
-      });
-      console.log("📥 Form submission saved in Firestore.");
-
-      // Send Email Notification
-      const res = await fetch("/api/send-email", {
+      const location = await getUserLocation();
+      if (analytics) logEvent(analytics, "contact_form_submit", { service: form.service });
+      await addDoc(collection(db, "contact_submissions"), { ...form, timestamp: serverTimestamp(), location });
+      const response = await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, location: userLocation }),
+        body: JSON.stringify({ ...form, location }),
       });
-
-      if (!res.ok) throw new Error("Email API request failed");
-
-      const data = await res.json();
-      if (data.success) {
-        alert("✅ Your message has been sent.");
-      } else {
-        alert("❌ There was an error. Try again.");
-      }
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error("The email could not be sent");
+      setStatus("sent");
+      setForm(EMPTY);
     } catch (error) {
-      console.error("🔥 Error submitting form:", error);
-      alert("❌ There was an error. Please try again later.");
-    } finally {
-      setLoading(false);
-      setFormData(initialData);
+      console.error("Contact form error:", error);
+      setStatus("failed");
     }
   };
 
-  /* Input Styles */
-  const inputStyles =
-    "form-input bg-gray-900 text-gray-200 p-3 rounded-md outline-none transition-all duration-300 border border-gray-700 focus:ring-0 focus:shadow-[0_0_12px] focus:shadow-blue-500/50 focus:bg-gradient-to-r focus:from-blue-500 focus:to-purple-500";
+  const field = "w-full rounded-xl border-2 border-line bg-paper px-4 py-3 text-[17px] text-ink outline-none transition-colors placeholder:text-muted focus:border-nevara";
+  const card = "rounded-3xl bg-paper p-5 text-ink shadow-[0_30px_60px_-30px_rgba(60,40,0,0.6)] sm:p-8";
+
+  if (status === "sent") {
+    return (
+      <div className={`${card} flex flex-col justify-center self-center`} role="status">
+        <h2 className="display text-4xl md:text-5xl">Thank you, we have your message</h2>
+        <p className="mt-4 text-lg text-muted">We will reply by email. If it is urgent, message us on WhatsApp.</p>
+        <button type="button" onClick={() => setStatus("idle")} className="btn btn-line mt-6 self-start">Send another message</button>
+      </div>
+    );
+  }
 
   return (
-    <motion.form
-      onSubmit={handleSubmit}
-      className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-6 bg-gray-300/20 dark:bg-gray-800/30 backdrop-blur-md p-6 rounded-xl shadow-lg w-full"
-      initial={{ opacity: 0, x: -30 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="col-span-2 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Full Name *" required className={`${inputStyles} w-full`} />
-        <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email *" required className={`${inputStyles} w-full`} />
+    <form onSubmit={submit} className={`${card} flex min-w-0 flex-col gap-5`}>
+      <fieldset>
+        <legend className="mb-2 font-semibold">What do you need?</legend>
+        <div className="flex flex-wrap gap-2">
+          {SERVICES.map((service) => {
+            const on = form.service === service.value;
+            return (
+              <button
+                key={service.value}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setForm((old) => ({ ...old, service: on ? "" : service.value }))}
+                className={`min-h-12 rounded-xl border-2 px-4 font-semibold transition-colors ${on ? "border-nevara bg-nevara text-white" : "border-line hover:border-nevara"}`}
+              >
+                {service.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+      <div>
+        <label htmlFor="message" className="mb-2 block font-semibold">Your idea</label>
+        <textarea id="message" name="message" value={form.message} onChange={change} required rows={4} placeholder="A few words are enough" className={field} />
       </div>
-
-      <div className="col-span-2">
-        <PhoneInput
-          defaultCountry="us"
-          value={formData.phone}
-          onChange={handlePhoneChange}
-          className="w-full h-[50px] [&>*]:!h-full"
-          inputClassName="w-full h-full !bg-gray-900 !text-gray-200 p-3 rounded-md border !border-gray-700 focus:ring-0 focus:shadow-[0_0_12px] focus:shadow-blue-500/50 focus:bg-gradient-to-r focus:from-blue-500 focus:to-purple-500 !rounded-tr-md !rounded-br-md"
-          countrySelectorStyleProps={{
-            buttonClassName: "!h-full w-16 border !border-gray-700 !bg-gray-900 !rounded-tl-md !rounded-bl-md",
-            dropdownStyleProps: {
-              className: "border !border-gray-700 !bg-gray-900 !outline-none",
-              listItemClassName: "hover:!bg-gray-200 hover:!text-black focus:!text-black",
-            },
-          }}
-          style={{
-            // "--react-international-phone-background-color": "#1E1E1E",
-            // "--react-international-phone-text-color": "#E5E7EB",
-            borderRadius: "8px",
-            fontSize: "16px",
-            fontWeight: "500",
-          }}
-        />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className="mb-2 block font-semibold">Name</label>
+          <input id="name" name="name" value={form.name} onChange={change} required autoComplete="name" className={field} />
+        </div>
+        <div>
+          <label htmlFor="email" className="mb-2 block font-semibold">Email</label>
+          <input id="email" type="email" name="email" value={form.email} onChange={change} required autoComplete="email" className={field} />
+        </div>
+        <div>
+          <label htmlFor="phone" className="mb-2 block font-semibold">Phone (optional)</label>
+          <PhoneInput defaultCountry="us" value={form.phone} onChange={(phone) => setForm((old) => ({ ...old, phone }))} inputProps={{ id: "phone", autoComplete: "tel" }} className="site-phone" />
+        </div>
+        <div>
+          <label htmlFor="company" className="mb-2 block font-semibold">Company (optional)</label>
+          <input id="company" name="company" value={form.company} onChange={change} autoComplete="organization" className={field} />
+        </div>
       </div>
-
-      <div className="col-span-2">
-        <input type="text" name="company" value={formData.company} onChange={handleChange} placeholder="Company Name" className={`${inputStyles} w-full`} />
-      </div>
-
-      <select name="service" value={formData.service} onChange={handleChange} className={`${inputStyles} col-span-2`}>
-        <option value="">Select Service</option>
-        <option value="web-development">Web Development</option>
-        <option value="app-development">App Development</option>
-        <option value="digital-marketing">Digital Marketing & Branding</option>
-        <option value="saas-product">SaaS Product Development</option>
-        <option value="other">Other</option>
-      </select>
-
-      <div className="flex items-center gap-3 col-span-2">
-        <input
-          type="checkbox"
-          name="freeAudit"
-          checked={formData.freeAudit}
-          onChange={handleCheckboxChange}
-          className="size-5 accent-blue-500 cursor-pointer"
-        />
-        <label className="text-gray-700 dark:text-gray-300 text-sm">I’d like a free audit for my website/app</label>
-      </div>
-
-      <textarea
-        name="message"
-        value={formData.message}
-        onChange={handleChange}
-        placeholder="Your Message"
-        required
-        rows={4}
-        className={`${inputStyles} col-span-2`}
-      />
-
-      <div className="col-span-2 flex justify-center">
-        <SubmitButton loading={loading} />
-      </div>
-    </motion.form>
-  );
-}
-
-/* ✅ Submit Button */
-function SubmitButton({ loading }) {
-  return (
-    <motion.button
-      type="submit"
-      className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-lg shadow-lg hover:scale-105 transition-all"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      disabled={loading}
-    >
-      {loading ? "Sending..." : "Send Message"}
-    </motion.button>
-  );
-}
-/* ✅ Contact Info (Email, LinkedIn, WhatsApp) */
-function ContactOptions() {
-  return (
-    <motion.div
-      className="flex flex-col gap-6 text-gray-700 dark:text-gray-300"
-      initial={{ opacity: 0, x: 30 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <ContactInfo icon="/icons/email.svg" label="Email" value="info@nevarasolutions.com" link="mailto:info@nevarasolutions.com" />
-      <ContactInfo icon="/icons/linkedin.svg" label="LinkedIn" value="Connect with us" link="https://www.linkedin.com/company/nevara-solutions" />
-      <ContactInfo icon="/icons/whatsapp.svg" label="WhatsApp" value="Chat with us" link="https://wa.me/923498476179" />
-    </motion.div>
-  );
-}
-
-/* ✅ Contact Info (Reusable Component) */
-function ContactInfo({ icon, label, value, link }: { icon: string; label: string; value: string; link?: string }) {
-  return (
-    <motion.div
-      className="flex items-center gap-4"
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.3 }}
-    >
-      <Image src={icon} alt={label} width={30} height={30} className="dark:invert" />
-      <Link href={link || "#"} target="_blank" className="text-sm sm:text-lg font-medium hover:underline text-gradient">
-        {value}
-      </Link>
-    </motion.div>
+      <label className="flex min-h-11 cursor-pointer items-center gap-3">
+        <input type="checkbox" checked={form.freeAudit} onChange={(event) => setForm((old) => ({ ...old, freeAudit: event.target.checked }))} className="size-6 shrink-0 accent-nevara" />
+        I would like a free audit of my website or app
+      </label>
+      {status === "failed" && (
+        <p role="alert" className="rounded-xl bg-[#ffe1da] p-4 text-[#7a1f0a]">
+          Your message was not sent. Your answers are still here, so please try again, or reach us on WhatsApp.
+        </p>
+      )}
+      <button type="submit" disabled={status === "sending"} className="btn btn-main w-full !text-lg disabled:opacity-70">
+        {status === "sending" ? "Sending..." : "Send and get a free consultation"}
+      </button>
+    </form>
   );
 }

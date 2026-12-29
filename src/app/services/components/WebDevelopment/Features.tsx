@@ -24,7 +24,7 @@ export default function Features() {
 
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-12 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-12 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -32,12 +32,12 @@ export default function Features() {
         Ready for a Website That <span className="text-gradient">Drives Real Results?</span>
       </motion.h2>
 
-      <p className="text-center text-lg text-gray-400 max-w-2xl mx-auto mb-12">
+      <p className="text-center text-lg text-muted max-w-2xl mx-auto mb-12">
         Let&apos;s transform your online presence. Here’s how <span className="text-gradient">Nevara Solutions</span> can help:
       </p>
 
       {/* ✅ Features List */}
-      <div className="max-w-3xl mx-auto flex flex-col gap-8">
+      <div className="max-w-5xl mx-auto grid gap-8 md:grid-cols-2">
         {features.map((feature, index) => (
           <motion.div
             key={index}
@@ -48,12 +48,12 @@ export default function Features() {
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             {/* Feature Number with Gradient */}
-            <div className="flex items-center justify-center size-14 text-2xl font-bold text-white rounded-full bg-gradient-to-r from-blue-500 to-purple-500 shadow-lg">
+            <div className="flex items-center justify-center size-14 shrink-0 text-2xl font-bold text-white rounded-full bg-nevara">
               {index + 1}
             </div>
 
             {/* Feature Text */}
-            <p className="text-xl text-lightText dark:text-darkText font-medium">{feature}</p>
+            <p className="text-xl text-ink font-medium">{feature}</p>
           </motion.div>
         ))}
       </div>

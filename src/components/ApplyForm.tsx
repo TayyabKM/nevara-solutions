@@ -36,8 +36,8 @@ export default function ApplyForm({ jobId }: { jobId: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-10 space-y-6 bg-gray-300/20 dark:bg-gray-800/30 backdrop-blur-md 
-                 p-8 rounded-xl shadow-lg max-w-2xl mx-auto"
+      className="mt-10 space-y-6 bg-soft 
+                 p-8 rounded-xl max-w-2xl mx-auto"
     >
       {/* Full Name */}
       <input
@@ -67,7 +67,7 @@ export default function ApplyForm({ jobId }: { jobId: string }) {
 
 {/* CV Upload */}
 <div className="flex flex-col gap-2">
-  <label className="text-sm text-gray-400">Upload CV *</label>
+  <label className="text-sm text-muted">Upload CV *</label>
 
   {/* Custom Upload Button */}
   <label
@@ -95,7 +95,7 @@ export default function ApplyForm({ jobId }: { jobId: string }) {
 
   {/* File name preview */}
   {selectedFile && (
-    <p className="text-xs text-gray-400 mt-1">
+    <p className="text-xs text-muted mt-1">
       Selected: <span className="font-medium text-white">{selectedFile.name}</span>
     </p>
   )}
@@ -106,7 +106,7 @@ export default function ApplyForm({ jobId }: { jobId: string }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-3 text-white bg-gradient-to-r from-blue-500 to-purple-500 
+        className="w-full py-3 text-white bg-nevara 
                    rounded-lg font-medium hover:opacity-90 transition-all"
       >
         {loading ? "Submitting..." : "Submit Application"}

@@ -41,7 +41,7 @@ export default async function JobDetail({
   return (
     <div className="w-full pt-32 pb-16 px-6 md:px-12 lg:px-48">
       {/* Title */}
-      <h1 className="text-4xl font-bold text-black dark:text-white">
+      <h1 className="text-4xl font-bold text-ink">
         {job.title}
       </h1>
 
@@ -67,7 +67,7 @@ export default async function JobDetail({
       </div>
 
       {/* Description Section */}
-      <h2 className="text-2xl font-bold mt-12 mb-4 text-black dark:text-white">
+      <h2 className="text-2xl font-bold mt-12 mb-4 text-ink">
         Job Description
       </h2>
       <div className="prose dark:prose-invert max-w-none">
@@ -80,7 +80,7 @@ export default async function JobDetail({
       {/* Requirements */}
       {job.requirements && (
         <>
-          <h2 className="text-2xl font-bold mt-12 mb-4 text-black dark:text-white">
+          <h2 className="text-2xl font-bold mt-12 mb-4 text-ink">
             Requirements
           </h2>
           <div className="prose dark:prose-invert max-w-none">
@@ -95,7 +95,7 @@ export default async function JobDetail({
       {/* Responsibilities */}
       {job.responsibilities && (
         <>
-          <h2 className="text-2xl font-bold mt-12 mb-4 text-black dark:text-white">
+          <h2 className="text-2xl font-bold mt-12 mb-4 text-ink">
             Responsibilities
           </h2>
           <div className="prose dark:prose-invert max-w-none">

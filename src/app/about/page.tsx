@@ -14,7 +14,6 @@ import Ethos from "./components/Ethos";
 import Counter from "./components/Counter";
 import Journey from "./components/Journey";
 import Clients from "./components/Clients";
-import CTA from "./components/CTA";
 
 export default function AboutPage() {
   return (
@@ -25,7 +24,6 @@ export default function AboutPage() {
       <Counter />
       <Journey />
       <Clients />
-      <CTA />
     </>
   );
 }

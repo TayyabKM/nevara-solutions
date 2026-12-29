@@ -24,7 +24,7 @@ const mmtServicesData: IMMTService[] = [
   {
     heading: "BI Architecture & Strategy",
     description:
-      "Enterprise BI frameworks aligned to business objectives — KPI dictionaries, governance policies, RACI models, and executive reporting ecosystems.",
+      "Enterprise BI frameworks aligned to business objectives, KPI dictionaries, governance policies, RACI models, and executive reporting ecosystems.",
     icon: FiBarChart2,
     tags: ["Power BI", "Looker Studio", "Tableau"],
   },
@@ -38,7 +38,7 @@ const mmtServicesData: IMMTService[] = [
   {
     heading: "AI & Predictive Analytics",
     description:
-      "Intelligent systems that surface insights before your team thinks to ask — ML models to AI-powered dashboards.",
+      "Intelligent systems that surface insights before your team thinks to ask, ML models to AI-powered dashboards.",
     icon: FiCpu,
     tags: ["Python", "scikit-learn", "ML Pipelines"],
   },
@@ -52,14 +52,14 @@ const mmtServicesData: IMMTService[] = [
   {
     heading: "Cloud Data Platforms",
     description:
-      "Cloud-native platforms that are fast, scalable, and cost-efficient — with real-time streaming and full observability.",
+      "Cloud-native platforms that are fast, scalable, and cost-efficient, with real-time streaming and full observability.",
     icon: FiCloud,
     tags: ["GCP", "AWS", "Azure", "Kafka"],
   },
   {
     heading: "Decision Intelligence",
     description:
-      "AI surfaces recommendations in real time — connecting analytics directly to the decisions that drive your business forward.",
+      "AI surfaces recommendations in real time, connecting analytics directly to the decisions that drive your business forward.",
     icon: FiTarget,
     tags: ["Decision AI", "KPI Automation", "Real-Time Insights"],
   },
@@ -116,15 +116,15 @@ function Header() {
       whileInView="visible"
       viewport={{ once: true, amount: 0.1 }}
     >
-      <motion.div variants={textVariants} className="text-textGradPurple dark:text-textGradBlue font-medium text-lg md:text-xl uppercase tracking-widest">
+      <motion.div variants={textVariants} className="text-brand font-medium text-lg md:text-xl ">
         From Our Parent Company
       </motion.div>
       <motion.div variants={textVariants} className="text-gradient font-bold text-4xl md:text-5xl">
         MMT Consulting Services
       </motion.div>
-      <motion.div variants={textVariants} className="font-medium text-lg md:text-xl leading-relaxed max-w-2xl text-gray-700 dark:text-gray-400">
+      <motion.div variants={textVariants} className="font-medium text-lg md:text-xl leading-relaxed max-w-2xl text-muted">
         Backed by 20+ years of industry experience, MMT Consulting helps organisations
-        design, build, and scale modern data systems — from BI dashboards to AI-powered
+        design, build, and scale modern data systems, from BI dashboards to AI-powered
         intelligence layers. Now available to Nevara clients as part of the MMT Group.
       </motion.div>
     </motion.div>
@@ -157,22 +157,22 @@ function ServiceBox({ service, index }: { service: IMMTService; index: number })
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.1 }}
-      className="relative flex flex-col items-start justify-between gap-4 py-6 px-6 bg-gray-200/50 dark:bg-gray-700/50
-      border border-black/5 dark:border-white/10 shadow-sm backdrop-blur-md rounded-xl overflow-hidden w-full
+      className="relative flex flex-col items-start justify-between gap-4 py-6 px-6 bg-soft
+      border border-black/5 dark:border-white/10 shadow-sm rounded-xl overflow-hidden w-full
       group"
     >
-      <div className="size-16 bg-background-gradient rounded-full flex items-center justify-center">
+      <div className="size-16 bg-nevara rounded-full flex items-center justify-center">
         <Icon className="size-7 text-white" />
       </div>
 
       <div className="font-bold text-xl">{service.heading}</div>
-      <div className="dark:text-gray-400 text-gray-500 text-sm">{service.description}</div>
+      <div className="text-muted text-sm">{service.description}</div>
 
       <div className="flex flex-wrap gap-2 mt-1">
         {service.tags.map((tag) => (
           <span
             key={tag}
-            className="text-xs px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-300"
+            className="text-xs px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 text-muted"
           >
             {tag}
           </span>

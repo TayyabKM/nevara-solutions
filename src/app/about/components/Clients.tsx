@@ -8,7 +8,7 @@ export default function Clients() {
     <section className="relative w-full py-20 px-6 md:px-12 lg:px-24">
       {/* ✅ Section Heading */}
       <motion.h2
-        className="text-3xl md:text-5xl font-bold text-center mb-16 text-lightText dark:text-darkText"
+        className="display text-[clamp(32px,4.4vw,60px)] text-center mb-16 text-ink"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
@@ -18,8 +18,8 @@ export default function Clients() {
 
       {/* ✅ Logos Container - Centered Properly */}
       <motion.div
-        className="my-6 w-full max-w-5xl bg-gray-300/50 dark:bg-gray-700/50 relative backdrop-blur-md 
-        px-6 md:px-16 lg:px-32 py-8 md:py-4 rounded-2xl shadow-lg 
+        className="my-6 w-full max-w-5xl bg-soft relative 
+        px-6 md:px-16 lg:px-32 py-8 md:py-4 rounded-2xl 
         flex flex-col md:flex-row justify-center items-center md:justify-between gap-6 md:gap-0 mx-auto"
         variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
       >

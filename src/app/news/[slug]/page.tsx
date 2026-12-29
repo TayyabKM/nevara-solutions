@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { getNewsBySlug } from "@/lib/cms";
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
@@ -69,7 +70,7 @@ export default async function NewsDetail({ params }: any) {
         <p className="leading-relaxed mb-4">{children}</p>
       ),
       blockquote: ({ children }: any) => (
-        <blockquote className="border-l-4 pl-4 italic text-gray-600 dark:text-gray-300 my-4">
+        <blockquote className="border-l-4 pl-4 italic text-muted my-4">
           {children}
         </blockquote>
       ),
@@ -79,18 +80,18 @@ export default async function NewsDetail({ params }: any) {
   return (
     <div className="w-full pt-32 pb-16 px-6 md:px-12 lg:px-48">
       {/* Title */}
-      <h1 className="text-4xl font-bold text-black dark:text-white mb-6">
+      <h1 className="text-4xl font-bold text-ink mb-6">
         {post.title}
       </h1>
 
       {/* Date */}
       <p className="text-sm text-gradient mb-6">
-        {new Date(post.publishedAt).toLocaleDateString()}
+        {dayjs(post.publishedAt).format("D MMM YYYY")}
       </p>
 
       {/* Cover */}
       {post.coverImage && (
-        <div className="rounded-lg overflow-hidden mb-8 shadow-xl">
+        <div className="rounded-lg overflow-hidden mb-8">
           <Image
             src={post.coverImage}
             alt={post.title}

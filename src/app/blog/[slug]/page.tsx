@@ -73,7 +73,7 @@ export default async function BlogDetail({ params }: any) {
         <p className="leading-relaxed mb-4">{children}</p>
       ),
       blockquote: ({ children }: any) => (
-        <blockquote className="border-l-4 pl-4 italic text-gray-600 dark:text-gray-300 my-4">
+        <blockquote className="border-l-4 pl-4 italic text-muted my-4">
           {children}
         </blockquote>
       ),
@@ -86,7 +86,7 @@ export default async function BlogDetail({ params }: any) {
             href={value.href}
             rel={rel}
             target={rel ? "_blank" : undefined}
-            className="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 transition-colors font-medium"
+            className="text-blue-600 text-brand underline hover:text-blue-800 dark:hover:text-white/90 transition-colors font-medium"
           >
             {children}
           </a>
@@ -101,7 +101,7 @@ export default async function BlogDetail({ params }: any) {
       <div className="w-full pt-32 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           {/* Title */}
-          <h1 className="text-4xl font-bold text-black dark:text-white mb-6 text-center">
+          <h1 className="text-4xl font-bold text-ink mb-6 text-center">
             {post.title}
           </h1>
 
@@ -116,7 +116,7 @@ export default async function BlogDetail({ params }: any) {
 
           {/* Cover Image */}
           {post.coverImage && (
-            <div className="max-w-3xl mx-auto rounded-lg overflow-hidden mb-12 shadow-xl border border-gray-200 dark:border-gray-800">
+            <div className="max-w-3xl mx-auto rounded-lg overflow-hidden mb-12 border border-gray-200 dark:border-gray-800">
               <Image
                 src={post.coverImage}
                 alt={post.title}

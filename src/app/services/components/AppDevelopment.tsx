@@ -6,7 +6,7 @@ import TestimonialCTA from "./AppDevelopment/TestimonialCTA";
 
 export default function AppDevelopment() {
   return (
-    <div className="max-w-6xl mx-auto py-20 px-6">
+    <div className="pb-10">
       <AppSchema />
       <Hero />
       <Features />
