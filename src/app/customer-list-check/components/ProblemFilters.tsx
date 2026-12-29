@@ -51,6 +51,9 @@ export default function ProblemFilters({ customers, active, onToggle }: ProblemF
       <p className="mt-2 text-[15px] text-slate-600 dark:text-slate-400">
         One customer can be missing more than one detail.
       </p>
+      <p className="mt-2 text-[15px] text-slate-600 dark:text-slate-400">
+        Licence details are needed on some invoices only, such as those outside VAT. We collect them so your list is ready for both.
+      </p>
     </div>
   );
 }

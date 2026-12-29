@@ -98,7 +98,7 @@ export default function ListCheckDemo() {
   const selected = customers.find((c) => c.id === selectedId) ?? firstCustomer;
   const correctedCount = customers.filter((c) => c.smallErrorCorrected).length;
   const stepNotes = [
-    `${counts.ready} customers are ready. The other ${counts.missing} would cause problems when their invoices go out.`,
+    `${counts.ready} customers are ready. The other ${counts.missing} have something to fix or confirm first.`,
     `We corrected small errors for ${correctedCount} customers, such as spaces in a tax number or a blank emirate. Missing details still have to come from the customer.`,
     `Example outcome: ${counts.merged} repeats merged after you confirm them, and a few customers still to answer. Real reply rates vary.`,
   ];
@@ -118,7 +118,7 @@ export default function ListCheckDemo() {
               <span className="whitespace-nowrap">e-invoicing</span>
             </h1>
             <p className="mb-4 max-w-[62ch]">
-              Each tile is one customer. Red means a detail is missing that a UAE e-invoice needs.
+              Each tile is one customer. Red means a detail is missing or needs checking before e-invoicing.
             </p>
             <button
               type="button"
